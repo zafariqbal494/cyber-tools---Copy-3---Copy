@@ -1,0 +1,32 @@
+$paths = @(
+    "HKCU:\Software",
+    "HKLM:\SOFTWARE",
+    "HKLM:\SOFTWARE\WOW6432Node",
+    "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall",
+    "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+)
+
+$found = $false
+
+foreach ($path in $paths) {
+    try {
+        Get-ChildItem $path -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match "cursor" -or $_.PSChildName -match "cursor" } |
+        ForEach-Object {
+            $found = $true
+            Write-Host "`n[+] Found subkey: $($_.PsPath)"
+            try {
+                Remove-Item $_.PsPath -Recurse -Force
+                Write-Host "    ✔ Subkey deleted"
+            } catch {
+                Write-Warning "    ✖ Failed to delete subkey: $($_.PsPath) - $_"
+            }
+        }
+    } catch {
+        Write-Warning "Failed to access path: $path - $_"
+    }
+}
+
+if (-not $found) {
+    Write-Host "`n[✓] No registry keys related to 'cursor' were found."
+}

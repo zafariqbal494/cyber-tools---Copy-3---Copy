@@ -1,0 +1,146 @@
+mobile-enhancements.css
+
+/* Mobile and Touch Enhancements */
+
+/* Improve scrolling behavior on iOS */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Add momentum scrolling for course navigation */
+.course-navigation-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Compact tabs for mobile view */
+@media (max-width: 479px) {
+  /* Hide scrollbar but maintain functionality */
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .overflow-x-auto {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  /* Make sure tab bottom border indicator is visible */
+  .overflow-x-auto button[aria-selected="true"] {
+    border-bottom-width: 2px;
+    border-color: #00ff41;
+  }
+  
+  /* Add active indicator for tabs */
+  .overflow-x-auto button[aria-selected="true"] .h-4 {
+    color: #00ff41;
+  }
+}
+
+/* Improve touch targets for better mobile experience */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+/* Remove tap highlight color on mobile */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent text selection on UI elements */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Better range input styles for mobile */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00ff41;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00ff41;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+}
+
+/* xs breakpoint - screens smaller than 480px */
+@media (min-width: 480px) {
+  .xs\:inline {
+    display: inline;
+  }
+  
+  .xs\:mr-2 {
+    margin-right: 0.5rem;
+  }
+  
+  .xs\:ml-2 {
+    margin-left: 0.5rem;
+  }
+  
+  .xs\:py-3 {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  
+  .xs\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .xs\:justify-start {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 479px) {
+  .hidden.xs\:inline {
+    display: none;
+  }
+}
+
+/* Ensure proper sizing on mobile devices */
+@media (max-width: 640px) {
+  .mobile-full-height {
+    height: 100dvh !important; /* Use dynamic viewport height */
+  }
+
+  /* Ensure touch targets are at least 44px */
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Smoother animations for mobile */
+@media (max-width: 640px) {
+  .animate-mobile {
+    transition-duration: 200ms;
+  }
+}
+
+/* Add visible focus outlines for keyboard users but hide for mouse */
+:focus-visible {
+  outline: 2px solid #00ff41;
+  outline-offset: 2px;
+}

@@ -1,0 +1,104 @@
+/* Lazy Loading Styles */
+
+/* Placeholder container styles */
+.lazy-placeholder {
+  background: linear-gradient(90deg, rgba(16, 25, 36, 0.2) 25%, rgba(33, 47, 61, 0.3) 37%, rgba(16, 25, 36, 0.2) 63%);
+  background-size: 400% 100%;
+  animation: placeholder-pulse 1.5s ease infinite;
+}
+
+/* Animation for placeholder shimmer effect */
+@keyframes placeholder-pulse {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Fade-in animation for lazy-loaded content */
+.lazy-fade-in {
+  animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced placeholder for images */
+.lazy-image-placeholder {
+  background-color: rgba(16, 25, 36, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.lazy-image-placeholder::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(33, 47, 61, 0.2), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Style adjustments for tab content when lazy loading */
+.tab-content-area .lazy-loading {
+  min-height: 200px;
+}
+
+/* Specific styling for lazy loading in course content */
+.course-content-container .lazy-loading {
+  transition: opacity 0.2s ease;
+}
+
+/* Custom spinner for lazy loading areas */
+.lazy-spinner {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(0, 255, 65, 0.1);
+  border-radius: 50%;
+  border-top-color: rgba(0, 255, 65, 0.8);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Style for lazy loaded content transition */
+.lazy-loaded-content {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Responsive adjustments for lazy loading placeholders */
+@media (max-width: 640px) {
+  .lazy-spinner {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .tab-content-area .lazy-loading {
+    min-height: 150px;
+  }
+} 
